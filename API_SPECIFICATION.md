@@ -1,4 +1,4 @@
-# 🚀 Genie-Powered Campus Intelligence — Shared API Specification & Team Contract
+# Genie-Powered Campus Intelligence — Shared API Specification & Team Contract
 
 > **Single Source of Truth** for Backend and Frontend Developers (Team of 5).
 > All team members **MUST** import endpoint paths and payload types from `shared/` (`endpoints.py` or `endpoints.ts`).
