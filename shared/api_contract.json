@@ -1,0 +1,264 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Genie-Powered Campus Intelligence API Contract",
+  "version": "1.0.0",
+  "description": "Unified API contract and route definitions for 5-member project team.",
+  "roles": [
+    "STUDENT",
+    "EDUCATOR",
+    "DEAN",
+    "HOD",
+    "PLACEMENT_OFFICER",
+    "ADMIN_OFFICER",
+    "OPERATIONS_HEAD",
+    "RESEARCHER",
+    "CLUB_LEAD"
+  ],
+  "endpoints": {
+    "auth": {
+      "login": {
+        "path": "/api/v1/auth/login",
+        "method": "POST",
+        "access": "PUBLIC"
+      },
+      "me": {
+        "path": "/api/v1/auth/me",
+        "method": "GET",
+        "access": "AUTHENTICATED"
+      }
+    },
+    "genie": {
+      "query": {
+        "path": "/api/v1/genie/query",
+        "method": "POST",
+        "access": "AUTHENTICATED"
+      },
+      "history": {
+        "path": "/api/v1/genie/history",
+        "method": "GET",
+        "access": "AUTHENTICATED"
+      }
+    },
+    "dean": {
+      "calendarEvents": {
+        "path": "/api/v1/dean/calendar-events",
+        "method": "GET",
+        "access": ["DEAN", "HOD"]
+      },
+      "leaderboard": {
+        "path": "/api/v1/dean/leaderboard",
+        "method": "GET",
+        "access": ["DEAN", "HOD"]
+      },
+      "placementAnalysis": {
+        "path": "/api/v1/dean/placement-analysis",
+        "method": "GET",
+        "access": ["DEAN", "HOD"]
+      },
+      "campusIntelligence": {
+        "path": "/api/v1/dean/campus-intelligence",
+        "method": "GET",
+        "access": ["DEAN"]
+      },
+      "whatIfSimulator": {
+        "path": "/api/v1/dean/what-if-simulator",
+        "method": "POST",
+        "access": ["DEAN"]
+      },
+      "hiddenProblems": {
+        "path": "/api/v1/dean/hidden-problems",
+        "method": "GET",
+        "access": ["DEAN"]
+      },
+      "budgetOptimizer": {
+        "path": "/api/v1/dean/budget-optimizer",
+        "method": "POST",
+        "access": ["DEAN"]
+      },
+      "opportunityEquity": {
+        "path": "/api/v1/dean/opportunity-equity",
+        "method": "GET",
+        "access": ["DEAN"]
+      }
+    },
+    "students": {
+      "attendance": {
+        "path": "/api/v1/students/attendance",
+        "method": "GET",
+        "access": ["STUDENT", "EDUCATOR", "HOD"]
+      },
+      "announcements": {
+        "path": "/api/v1/students/announcements",
+        "method": "GET",
+        "access": "ALL"
+      },
+      "fees": {
+        "path": "/api/v1/students/fees",
+        "method": "GET",
+        "access": ["STUDENT", "ADMIN_OFFICER"]
+      },
+      "assignments": {
+        "path": "/api/v1/students/assignments",
+        "method": "GET",
+        "access": ["STUDENT", "EDUCATOR"]
+      },
+      "results": {
+        "path": "/api/v1/students/results",
+        "method": "GET",
+        "access": ["STUDENT", "EDUCATOR", "HOD"]
+      }
+    },
+    "educators": {
+      "workload": {
+        "path": "/api/v1/educators/workload",
+        "method": "GET",
+        "access": ["EDUCATOR", "HOD"]
+      },
+      "timetable": {
+        "path": "/api/v1/educators/timetable",
+        "method": "GET",
+        "access": ["EDUCATOR", "STUDENT"]
+      },
+      "collaborationFinder": {
+        "path": "/api/v1/educators/collaboration-finder",
+        "method": "GET",
+        "access": ["EDUCATOR", "HOD"]
+      },
+      "assessments": {
+        "path": "/api/v1/educators/assessments",
+        "method": "POST",
+        "access": ["EDUCATOR", "HOD"]
+      }
+    },
+    "placement": {
+      "studentPerformance": {
+        "path": "/api/v1/placement/student-performance",
+        "method": "GET",
+        "access": ["PLACEMENT_OFFICER", "DEAN"]
+      },
+      "partneredCompanies": {
+        "path": "/api/v1/placement/partnered-companies",
+        "method": "GET",
+        "access": ["PLACEMENT_OFFICER"]
+      },
+      "calendar": {
+        "path": "/api/v1/placement/calendar",
+        "method": "GET",
+        "access": "ALL"
+      },
+      "readinessPredictor": {
+        "path": "/api/v1/placement/readiness-predictor",
+        "method": "GET",
+        "access": ["PLACEMENT_OFFICER", "STUDENT"]
+      },
+      "interventionOptimizer": {
+        "path": "/api/v1/placement/intervention-optimizer",
+        "method": "POST",
+        "access": ["PLACEMENT_OFFICER"]
+      },
+      "recruiterDemandRadar": {
+        "path": "/api/v1/placement/recruiter-demand-radar",
+        "method": "GET",
+        "access": ["PLACEMENT_OFFICER", "DEAN"]
+      }
+    },
+    "admin": {
+      "feesManagement": {
+        "path": "/api/v1/admin/fees-management",
+        "method": "POST",
+        "access": ["ADMIN_OFFICER"]
+      },
+      "admissions": {
+        "path": "/api/v1/admin/admissions",
+        "method": "POST",
+        "access": ["ADMIN_OFFICER"]
+      },
+      "bankStatements": {
+        "path": "/api/v1/admin/bank-statements",
+        "method": "GET",
+        "access": ["ADMIN_OFFICER"]
+      },
+      "transportAllocation": {
+        "path": "/api/v1/admin/transport-allocation",
+        "method": "POST",
+        "access": ["ADMIN_OFFICER", "OPERATIONS_HEAD"]
+      }
+    },
+    "clubs": {
+      "hiddenTalentRadar": {
+        "path": "/api/v1/clubs/hidden-talent-radar",
+        "method": "GET",
+        "access": ["CLUB_LEAD", "EDUCATOR"]
+      },
+      "collaborationGenie": {
+        "path": "/api/v1/clubs/collaboration-genie",
+        "method": "POST",
+        "access": ["CLUB_LEAD"]
+      },
+      "eventSuccessPredictor": {
+        "path": "/api/v1/clubs/event-success-predictor",
+        "method": "POST",
+        "access": ["CLUB_LEAD"]
+      },
+      "smartEventTiming": {
+        "path": "/api/v1/clubs/smart-event-timing",
+        "method": "GET",
+        "access": ["CLUB_LEAD"]
+      },
+      "futureLeaderFinder": {
+        "path": "/api/v1/clubs/future-leader-finder",
+        "method": "GET",
+        "access": ["CLUB_LEAD", "HOD"]
+      }
+    },
+    "researchers": {
+      "collisionDetector": {
+        "path": "/api/v1/researchers/collision-detector",
+        "method": "GET",
+        "access": ["RESEARCHER", "HOD"]
+      },
+      "teamBuilder": {
+        "path": "/api/v1/researchers/team-builder",
+        "method": "POST",
+        "access": ["RESEARCHER"]
+      },
+      "opportunityRadar": {
+        "path": "/api/v1/researchers/opportunity-radar",
+        "method": "GET",
+        "access": ["RESEARCHER"]
+      },
+      "unusedAssetFinder": {
+        "path": "/api/v1/researchers/unused-asset-finder",
+        "method": "GET",
+        "access": ["RESEARCHER", "OPERATIONS_HEAD"]
+      }
+    },
+    "operations": {
+      "demandPrediction": {
+        "path": "/api/v1/operations/demand-prediction",
+        "method": "GET",
+        "access": ["OPERATIONS_HEAD"]
+      },
+      "resourceUtilization": {
+        "path": "/api/v1/operations/resource-utilization",
+        "method": "GET",
+        "access": ["OPERATIONS_HEAD"]
+      },
+      "facilityWhatIf": {
+        "path": "/api/v1/operations/facility-what-if",
+        "method": "POST",
+        "access": ["OPERATIONS_HEAD"]
+      },
+      "maintenanceRadar": {
+        "path": "/api/v1/operations/maintenance-radar",
+        "method": "GET",
+        "access": ["OPERATIONS_HEAD"]
+      },
+      "campusFlow": {
+        "path": "/api/v1/operations/campus-flow",
+        "method": "GET",
+        "access": ["OPERATIONS_HEAD"]
+      }
+    }
+  }
+}
